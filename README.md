@@ -1,33 +1,29 @@
 # Improving Zepto Customer Retention
 
-**Every 1-star review is a customer about to leave.** Why do Zepto users give up? I scraped 1,000+ Play Store reviews, used Python, SQL and AI to find the top pain point, and interviewed 20 users. The result is a photo-based instant refund, with a PRD, Figma wireframes, a Power BI dashboard and an A/B test plan to boost repeat orders and turn unhappy users into loyal ones.
+**Every 1-star review is a customer about to leave.** This case study looks at one of the biggest frustrations in quick commerce: missing or damaged items, and slow, inconsistent resolution when they happen. It defines the problem, designs a photo-verified instant-refund flow, and sets out how to measure whether it brings customers back.
 
-> Self-initiated case study using public data and my own user research. Not affiliated with Zepto.
+> Self-initiated case study using public data. Not affiliated with Zepto.
 
 **Links:** [PRD](product/PRD.md) · [Interview guide](research/interview_guide.md) · [SQL analysis](sql/analysis.sql)
 
 ---
 
-## The approach (STAR)
+## What's in this repository
 
-| | |
-|---|---|
-| **Situation** | Quick-commerce customers expect speed and reliability. When an order goes wrong, many simply switch apps, and their frustration shows up as 1-star reviews. |
-| **Task** | Find the biggest reason Zepto users leave 1-star reviews, and design a fix that wins them back without raising costs too much. |
-| **Action** | Collected 1,000+ reviews with Python, tagged complaint themes with AI and checked them by hand, analysed patterns in SQL, interviewed 20 weekly users, ranked solution ideas with RICE, wrote a PRD, built Figma wireframes and tested them with users. |
-| **Result** | A photo-based instant-refund flow for low-value orders, with success metrics, guardrails, an A/B test plan and a Power BI dashboard to track impact. |
+| Area | What it covers | Where |
+|---|---|---|
+| Problem & goal | Slow, inconsistent resolution of missing or damaged orders; goal: lift 30-day repeat orders | This README |
+| Solution design | Photo-verified instant refund for low-value orders, with agent review for the rest | [PRD](product/PRD.md) |
+| Metrics & experiment | Success metrics, guardrails, A/B test and phased rollout plan | [PRD](product/PRD.md) |
+| User research | Interview guide and log template for weekly Zepto users | [Interview guide](research/interview_guide.md) |
+| Review data pipeline | Python scraper for Zepto Play Store reviews | [scrape_reviews.py](scripts/scrape_reviews.py) |
+| Review analysis | SQL queries for rating mix, complaint themes, trends and reply rates | [analysis.sql](sql/analysis.sql) |
 
----
+## Next steps
 
-## How the project is built
-
-| # | Module | What I did | Skills |
-|---|---|---|---|
-| 1 | Collect data | Scraped Zepto Play Store reviews with Python | Python, data collection |
-| 2 | Find the problem | Cleaned the data, tagged themes with AI and manual checks, analysed it with SQL and pandas | SQL, pandas, Gen AI |
-| 3 | Understand users | Interviewed 20 weekly Zepto users | User research |
-| 4 | Design the fix | Ranked 4 ideas with RICE, wrote the PRD, built Figma wireframes and tested them with 3 users | Product thinking, Figma |
-| 5 | Measure and present | Built a Power BI dashboard, defined success metrics and sized the A/B test | Power BI, statistics, metrics |
+- Run the review pipeline on 1,000+ recent reviews and publish the complaint-theme findings
+- Add user survey and interview results
+- Add Figma wireframes and a dashboard of the findings
 
 ---
 
@@ -79,7 +75,7 @@ This saves recent English reviews from the Indian Play Store to `data/zepto_revi
 
 ## Tools used
 
-Python (pandas, google-play-scraper) · SQL · Excel · Power BI · Figma · AI assistants · Notion · JIRA
+Python (pandas, google-play-scraper) · SQL · Markdown
 
 ## About me
 
