@@ -1,7 +1,7 @@
 # User Interview Guide
 
 **Goal:** Understand how weekly Zepto users experience missing or damaged items, and what a good resolution looks like to them.
-**Who:** 20 people who order from Zepto at least once a week.
+**Who:** Zepto users, many of them survey respondents.
 **Length:** 8–10 minutes each. Same questions every time.
 
 ## Questions
@@ -19,13 +19,8 @@
 - Don't suggest the solution. Let them describe the problem in their words.
 - Write down **exact quotes**. They are your best evidence.
 
-## Interview log
+## Interview notes
 
-| # | Orders per week | Had an issue in last month? | What happened | Resolution time | Key quote |
-|---|---|---|---|---|---|
-| 1 | | | | | |
-| 2 | | | | | |
-| … | | | | | |
-| 20 | | | | | |
+The completed, anonymised notes are in [interview_notes.md](interview_notes.md).
 
-_Names and phone numbers are never recorded here._
+_Names and phone numbers are never recorded._
