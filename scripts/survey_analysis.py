@@ -32,13 +32,15 @@ def main(path: str) -> None:
     print("\nProblem type (users with an issue):")
     print(issue["problem"].value_counts().to_string())
 
-    fast = issue["resolution_time"] == "Under 10 minutes"
-    changed = issue["behaviour_change"].isin(CHANGED)
+    answered = issue[issue["behaviour_change"].notna()]  # skip blank answers
+    fast = answered["resolution_time"] == "Under 10 minutes"
+    changed = answered["behaviour_change"].isin(CHANGED)
     print("\nOrdered less / switched, by resolution speed:")
     print("  Fixed in under 10 minutes:", pct(changed[fast].sum(), fast.sum()))
     print("  Slower or never fixed:    ", pct(changed[~fast].sum(), (~fast).sum()))
-    print(f"  Avg satisfaction: {issue[fast]['satisfaction'].mean():.1f} vs "
-          f"{issue[~fast]['satisfaction'].mean():.1f}")
+    print(f"  Avg satisfaction: {answered[fast]['satisfaction'].mean():.1f} vs "
+          f"{answered[~fast]['satisfaction'].mean():.1f}")
+    print(f"  ({I - len(answered)} respondent(s) with an issue left this question blank)")
 
     print("\nPreferred fix (all Zepto users):")
     print(users["preferred_fix"].value_counts().to_string())

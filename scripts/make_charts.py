@@ -49,7 +49,7 @@ def themes_chart(reviews: pd.DataFrame, out: str) -> None:
 
 def speed_chart(survey: pd.DataFrame, out: str) -> None:
     users = survey[survey["frequency"] != "I don't use Zepto"]
-    issue = users[users["had_issue"].str.startswith("Yes")]
+    issue = users[users["had_issue"].str.startswith("Yes") & users["behaviour_change"].notna()]
     changed = issue["behaviour_change"].isin(
         ["I ordered less from Zepto", "I switched some orders to another app"])
     fast = issue["resolution_time"] == "Under 10 minutes"

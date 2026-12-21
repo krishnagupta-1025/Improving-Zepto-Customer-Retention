@@ -1,6 +1,6 @@
 # Improving Zepto Customer Retention
 
-**Every 1-star review is a customer about to leave.** I analysed 2,000 Zepto Play Store reviews, surveyed 34 people and interviewed 6 users to find out why customers drift away after a bad order. The answer: not the bad order itself, but how slowly it gets fixed. Based on that, I designed **10-Minute Smart Recovery**, an AI-assisted flow that understands the complaint, lets the customer choose a refund or replacement, and resolves low-risk cases instantly.
+**Every 1-star review is a customer about to leave.** I analysed 2,000 Zepto Play Store reviews, surveyed 35 people and interviewed 6 users to find out why customers drift away after a bad order. The answer: not the bad order itself, but how slowly it gets fixed. Based on that, I designed **10-Minute Smart Recovery**, an AI-assisted flow that understands the complaint, lets the customer choose a refund or replacement, and resolves low-risk cases instantly.
 
 > Self-initiated case study using public reviews and my own user research. Not affiliated with Zepto.
 
@@ -27,11 +27,11 @@
 
 ![Resolution speed vs switching](charts/resolution_speed_vs_switching.png)
 
-From the survey of 32 Zepto users:
-- **47%** had a missing, damaged or wrong item in the last 3 months.
+From the survey of 33 Zepto users:
+- **48%** had a missing, damaged or wrong item in the last 3 months.
 - Fixed in **under 10 minutes**: **0 of 6** ordered less or switched (average satisfaction 4.3/5).
 - **Slower or never fixed**: **7 of 9** ordered less or moved orders to another app (average satisfaction 2.9/5).
-- **84%** also use Blinkit, so switching takes one tap.
+- **85%** also use Blinkit, so switching takes one tap.
 
 The interviews showed the same pattern: refunds took under 5 minutes for one user (stayed) and never happened for another (trust broken). Photo upload already exists, but each case waits for a person to approve it.
 
@@ -39,8 +39,8 @@ The interviews showed the same pattern: refunds took under 5 minutes for one use
 
 ![Preferred fix](charts/preferred_fix.png)
 
-- **44%** want an instant refund, **31%** a quick replacement; only **3%** want to talk to support.
-- **91%** are willing to upload a photo to get an instant refund.
+- **42%** want an instant refund, **30%** a quick replacement; only **6%** want to talk to support.
+- **88%** are willing to upload a photo to get an instant refund.
 
 ---
 
@@ -72,7 +72,7 @@ Planned as an A/B test on 10% of affected customers for 2 weeks, then a phased r
 | Collect reviews | Pulled 2,000 recent English reviews from the Indian Play Store | Python, google-play-scraper |
 | Tag complaints | Tagged each review with one or more themes using keyword rules (including Hinglish); checked by hand on samples | Python, pandas, regex |
 | Analyse | Rating mix, themes, reply patterns, daily trend | SQL (SQLite), pandas |
-| Survey | 12-question Google Form, 34 responses | Google Forms, pandas |
+| Survey | 12-question Google Form, 35 responses | Google Forms, pandas |
 | Interviews | 6 short calls with Zepto users | — |
 | Design | Prioritised 4 ideas with RICE and wrote the PRD | — |
 
@@ -80,7 +80,7 @@ Planned as an A/B test on 10% of affected customers for 2 weeks, then a phased r
 
 - Reviews cover two weeks only, in English, from the Indian Play Store. People who write reviews skew very happy or very unhappy.
 - Keyword tagging was about 95% accurate on a hand-checked sample of 40 item complaints; other themes were spot-checked, not measured.
-- The survey is a small, non-random sample (mostly my own network), and only 15 respondents had an issue. The fix-speed result is a strong signal, not proof, which is why the solution is planned as an A/B test.
+- The survey is a small, non-random sample (mostly my own network), and only 16 respondents had an issue (15 answered the follow-up question used in the fix-speed comparison). The fix-speed result is a strong signal, not proof, which is why the solution is planned as an A/B test.
 
 ---
 
@@ -90,7 +90,7 @@ Planned as an A/B test on 10% of affected customers for 2 weeks, then a phased r
 Improving-Zepto-Customer-Retention/
 ├── data/
 │   ├── zepto_reviews_tagged.csv        # 2,000 reviews: rating, date, reply flag, theme tags (review text not included)
-│   └── survey_responses_anonymised.csv # 34 survey responses, names removed
+│   └── survey_responses_anonymised.csv # 35 survey responses, names removed
 ├── notebooks/Zepto_Review_Collector.ipynb  # Google Colab notebook that collects the reviews
 ├── scripts/
 │   ├── scrape_reviews.py   # same collector as a script

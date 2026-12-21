@@ -12,7 +12,7 @@ When a Zepto order arrives with a missing, damaged, wrong or expired item, getti
 |---|---|
 | 2,000 Play Store reviews (6–19 Dec 2026) | 38.5% are 1–2 stars. Of these, 39.7% complain about support and refunds and 27.8% about missing, damaged, wrong or expired items. 65.9% of item complaints also complain about support. |
 | Zepto's review replies | 96.6% of 1–2 star reviews got a reply, but all 744 replies used one template asking the customer to email support. |
-| Survey of 32 Zepto users | 47% had an item issue in the last 3 months. Fixed in under 10 minutes: 0 of 6 ordered less or switched. Slower or never fixed: 7 of 9 did. 84% also use Blinkit. |
+| Survey of 33 Zepto users | 48% had an item issue in the last 3 months. Fixed in under 10 minutes: 0 of 6 ordered less or switched. Slower or never fixed: 7 of 9 did. 85% also use Blinkit. |
 | 6 user interviews | Refunds took from under 5 minutes to never, for similar problems. Photo upload already exists, but a person approves each case. |
 
 ## 2. Goal
@@ -28,10 +28,10 @@ Zepto customers who report a missing, damaged, wrong or expired item, especially
 A three-step recovery flow inside the app:
 
 1. **AI understands the complaint.** The customer selects the item and describes the problem in a sentence (or picks from a list). A classifier tags it as missing, damaged, wrong or expired, instead of sending a generic reply. *Feasibility signal:* simple keyword rules already tagged complaint themes in 2,000 reviews with about 95% accuracy on a hand-checked sample of 40 item complaints.
-2. **The customer chooses the fix.** Instant refund or quick replacement, in one tap. *Why:* in the survey, 44% wanted an instant refund, 31% a replacement, and only 3% wanted to talk to support.
+2. **The customer chooses the fix.** Instant refund or quick replacement, in one tap. *Why:* in the survey, 42% wanted an instant refund, 30% a replacement, and only 6% wanted to talk to support.
 3. **Low-risk cases resolve instantly.** The refund or replacement is approved automatically if all rules pass:
    - Item value below ₹200
-   - Photo uploaded within 30 minutes of delivery (91% of surveyed users are willing to upload a photo)
+   - Photo uploaded within 30 minutes of delivery (88% of surveyed users are willing to upload a photo)
    - Customer has a good claim history
 
    Anything else goes to a support agent, with the photo, order details and AI tag already attached.
