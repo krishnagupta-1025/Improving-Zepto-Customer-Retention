@@ -1,6 +1,6 @@
 # Improving Zepto Customer Retention
 
-**Every 1-star review is a customer about to leave.** I analysed 2,000 Zepto Play Store reviews, surveyed 35 people and interviewed 6 users to find out why customers drift away after a bad order. The answer: not the bad order itself, but how slowly it gets fixed. Based on that, I designed **10-Minute Smart Recovery**, an AI-assisted flow that understands the complaint, lets the customer choose a refund or replacement, and resolves low-risk cases instantly.
+**Every 1-star review is a customer about to leave.** I analysed 2,000 Zepto Play Store reviews, surveyed 35 people and spoke to Zepto users on calls to find out why customers drift away after a bad order. The answer: not the bad order itself, but how slowly it gets fixed. Based on that, I designed **10-Minute Smart Recovery**, an AI-assisted flow that understands the complaint, lets the customer choose a refund or replacement, and resolves low-risk cases instantly.
 
 > Self-initiated case study using public reviews and my own user research. Not affiliated with Zepto.
 
@@ -73,7 +73,7 @@ Planned as an A/B test on 10% of affected customers for 2 weeks, then a phased r
 | Tag complaints | Tagged each review with one or more themes using keyword rules (including Hinglish); checked by hand on samples | Python, pandas, regex |
 | Analyse | Rating mix, themes, reply patterns, daily trend | SQL (SQLite), pandas |
 | Survey | 12-question Google Form, 35 responses | Google Forms, pandas |
-| Interviews | 6 short calls with Zepto users | — |
+| Interviews | Short calls with Zepto users | — |
 | Design | Prioritised 4 ideas with RICE and wrote the PRD | — |
 
 ### Limitations
@@ -102,7 +102,7 @@ Improving-Zepto-Customer-Retention/
 │   └── results.md          # query results
 ├── research/
 │   ├── interview_guide.md
-│   └── interview_notes.md  # 6 anonymised interviews
+│   └── interview_notes.md  # anonymised interview notes
 ├── product/PRD.md
 └── charts/
 ```

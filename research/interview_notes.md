@@ -1,6 +1,6 @@
 # User interview notes
 
-Six short phone calls with Zepto users, December 2026. Names and contact details are not recorded.
+Short phone calls with Zepto users, December 2026. Names and contact details are not recorded.
 
 | # | How often they use Zepto | What went wrong | What happened | Time to resolve | Effect on ordering |
 |---|---|---|---|---|---|

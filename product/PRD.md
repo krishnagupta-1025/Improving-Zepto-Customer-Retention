@@ -13,7 +13,7 @@ When a Zepto order arrives with a missing, damaged, wrong or expired item, getti
 | 2,000 Play Store reviews (6–19 Dec 2026) | 38.5% are 1–2 stars. Of these, 39.7% complain about support and refunds and 27.8% about missing, damaged, wrong or expired items. 65.9% of item complaints also complain about support. |
 | Zepto's review replies | 96.6% of 1–2 star reviews got a reply, but all 744 replies used one template asking the customer to email support. |
 | Survey of 33 Zepto users | 48% had an item issue in the last 3 months. Fixed in under 10 minutes: 0 of 6 ordered less or switched. Slower or never fixed: 7 of 9 did. 85% also use Blinkit. |
-| 6 user interviews | Refunds took from under 5 minutes to never, for similar problems. Photo upload already exists, but a person approves each case. |
+| User interviews (calls) | Refunds took from under 5 minutes to never, for similar problems. Photo upload already exists, but a person approves each case. |
 
 ## 2. Goal
 
