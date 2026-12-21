@@ -1,53 +1,86 @@
 # Improving Zepto Customer Retention
 
-**Every 1-star review is a customer about to leave.** This case study looks at one of the biggest frustrations in quick commerce: missing or damaged items, and slow, inconsistent resolution when they happen. It defines the problem, designs a photo-verified instant-refund flow, and sets out how to measure whether it brings customers back.
+**Every 1-star review is a customer about to leave.** I analysed 2,000 Zepto Play Store reviews, surveyed 34 people and interviewed 6 users to find out why customers drift away after a bad order. The answer: not the bad order itself, but how slowly it gets fixed. Based on that, I designed **10-Minute Smart Recovery**, an AI-assisted flow that understands the complaint, lets the customer choose a refund or replacement, and resolves low-risk cases instantly.
 
-> Self-initiated case study using public data. Not affiliated with Zepto.
+> Self-initiated case study using public reviews and my own user research. Not affiliated with Zepto.
 
-**Links:** [PRD](product/PRD.md) · [Interview guide](research/interview_guide.md) · [SQL analysis](sql/analysis.sql)
-
----
-
-## What's in this repository
-
-| Area | What it covers | Where |
-|---|---|---|
-| Problem & goal | Slow, inconsistent resolution of missing or damaged orders; goal: lift 30-day repeat orders | This README |
-| Solution design | Photo-verified instant refund for low-value orders, with agent review for the rest | [PRD](product/PRD.md) |
-| Metrics & experiment | Success metrics, guardrails, A/B test and phased rollout plan | [PRD](product/PRD.md) |
-| User research | Interview guide and log template for weekly Zepto users | [Interview guide](research/interview_guide.md) |
-| Review data pipeline | Python scraper for Zepto Play Store reviews | [scrape_reviews.py](scripts/scrape_reviews.py) |
-| Review analysis | SQL queries for rating mix, complaint themes, trends and reply rates | [analysis.sql](sql/analysis.sql) |
-
-## Next steps
-
-- Run the review pipeline on 1,000+ recent reviews and publish the complaint-theme findings
-- Add user survey and interview results
-- Add Figma wireframes and a dashboard of the findings
+**Jump to:** [Key findings](#key-findings) · [The solution](#the-solution-10-minute-smart-recovery) · [PRD](product/PRD.md) · [SQL results](sql/results.md) · [Interview notes](research/interview_notes.md)
 
 ---
 
-## The solution
+## Key findings
 
-A **photo-verified instant refund** for missing or damaged items:
+### 1. Support and faulty items drive most negative reviews
 
-1. The user reports the issue within 30 minutes of delivery.
-2. They pick the item and the problem (missing, damaged or wrong) and upload a photo.
-3. Low-value orders from users with a good history are refunded instantly.
-4. Everything else goes to a support agent with the details already filled in.
+![Complaint themes in 1–2 star reviews](charts/complaint_themes.png)
 
-Full details: [PRD](product/PRD.md)
+- **38.5%** of 2,000 recent reviews (6–19 Dec 2026) are 1–2 stars.
+- **39.7%** of those complain about support or refunds, and **27.8%** about missing, damaged, wrong or expired items.
+- **65.9%** of item complaints also complain about support: the problem is often the fix, not just the fault.
 
-## How success is measured
+### 2. Zepto replies fast, but with the same message every time
+
+- Zepto replied to **96.6%** of 1–2 star reviews, **82%** of them within 5 minutes.
+- All **744** replies used **one template** asking the customer to email support (743 identical; one differed only in the email address).
+
+### 3. Fix speed decides whether customers stay
+
+![Resolution speed vs switching](charts/resolution_speed_vs_switching.png)
+
+From the survey of 32 Zepto users:
+- **47%** had a missing, damaged or wrong item in the last 3 months.
+- Fixed in **under 10 minutes**: **0 of 6** ordered less or switched (average satisfaction 4.3/5).
+- **Slower or never fixed**: **7 of 9** ordered less or moved orders to another app (average satisfaction 2.9/5).
+- **84%** also use Blinkit, so switching takes one tap.
+
+The interviews showed the same pattern: refunds took under 5 minutes for one user (stayed) and never happened for another (trust broken). Photo upload already exists, but each case waits for a person to approve it.
+
+### 4. Customers want a fast fix, not a support chat
+
+![Preferred fix](charts/preferred_fix.png)
+
+- **44%** want an instant refund, **31%** a quick replacement; only **3%** want to talk to support.
+- **91%** are willing to upload a photo to get an instant refund.
+
+---
+
+## The solution: 10-Minute Smart Recovery
+
+1. **AI understands the complaint.** The customer picks the item and describes the problem; a classifier tags it (missing, damaged, wrong, expired) instead of sending a generic reply.
+2. **The customer chooses the fix.** Instant refund or quick replacement, in one tap.
+3. **Low-risk cases resolve instantly.** Item under ₹200 + photo within 30 minutes of delivery + good claim history → approved automatically. Everything else goes to an agent with the details attached.
+
+**Why it's feasible:** simple keyword rules tagged complaint themes across 2,000 reviews with about 95% accuracy on a hand-checked sample of 40 item complaints.
+
+### How success is measured
 
 | Type | Metric |
 |---|---|
-| Primary | 30-day repeat order rate of users who had an issue |
-| Secondary | Median time to resolve a complaint |
+| Primary | Share of item issues resolved within 10 minutes |
+| Primary | 30-day repeat order rate of customers who had an issue |
 | Guardrail | Refund cost as % of order value |
-| Guardrail | Fraud rate on auto-refunds |
+| Guardrail | Fraud rate on auto-approved claims |
 
-The fix would be A/B tested on a share of users first, then rolled out in phases, starting with low-value orders.
+Planned as an A/B test on 10% of affected customers for 2 weeks, then a phased rollout. Full details: [PRD](product/PRD.md).
+
+---
+
+## Method
+
+| Step | What I did | Tools |
+|---|---|---|
+| Collect reviews | Pulled 2,000 recent English reviews from the Indian Play Store | Python, google-play-scraper |
+| Tag complaints | Tagged each review with one or more themes using keyword rules (including Hinglish); checked by hand on samples | Python, pandas, regex |
+| Analyse | Rating mix, themes, reply patterns, daily trend | SQL (SQLite), pandas |
+| Survey | 12-question Google Form, 34 responses | Google Forms, pandas |
+| Interviews | 6 short calls with Zepto users | — |
+| Design | Prioritised 4 ideas with RICE and wrote the PRD | — |
+
+### Limitations
+
+- Reviews cover two weeks only, in English, from the Indian Play Store. People who write reviews skew very happy or very unhappy.
+- Keyword tagging was about 95% accurate on a hand-checked sample of 40 item complaints; other themes were spot-checked, not measured.
+- The survey is a small, non-random sample (mostly my own network), and only 15 respondents had an issue. The fix-speed result is a strong signal, not proof, which is why the solution is planned as an A/B test.
 
 ---
 
@@ -55,27 +88,41 @@ The fix would be A/B tested on a share of users first, then rolled out in phases
 
 ```
 Improving-Zepto-Customer-Retention/
-├── data/            # Raw and cleaned review data (CSV)
-├── scripts/         # Python script to collect reviews
-├── notebooks/       # Cleaning and analysis notebooks
-├── sql/             # SQL analysis queries
-├── research/        # Interview guide and anonymised notes
-├── product/         # PRD and RICE prioritization
-└── dashboard/       # Power BI file and screenshots
+├── data/
+│   ├── zepto_reviews_tagged.csv        # 2,000 reviews: rating, date, reply flag, theme tags (review text not included)
+│   └── survey_responses_anonymised.csv # 34 survey responses, names removed
+├── notebooks/Zepto_Review_Collector.ipynb  # Google Colab notebook that collects the reviews
+├── scripts/
+│   ├── scrape_reviews.py   # same collector as a script
+│   ├── tag_reviews.py      # keyword rules for complaint themes
+│   ├── survey_analysis.py  # survey summary
+│   └── make_charts.py      # charts in this README
+├── sql/
+│   ├── analysis.sql        # SQL queries
+│   └── results.md          # query results
+├── research/
+│   ├── interview_guide.md
+│   └── interview_notes.md  # 6 anonymised interviews
+├── product/PRD.md
+└── charts/
 ```
 
-## How to run the data collection
+## Reproduce
 
 ```bash
 pip install -r requirements.txt
-python scripts/scrape_reviews.py
+python scripts/scrape_reviews.py                     # collects fresh reviews to data/zepto_reviews_raw.csv
+python scripts/tag_reviews.py data/zepto_reviews_raw.csv data/zepto_reviews_tagged.csv
+python scripts/survey_analysis.py data/survey_responses_anonymised.csv
+python scripts/make_charts.py data/zepto_reviews_tagged.csv data/survey_responses_anonymised.csv charts
 ```
 
-This saves recent English reviews from the Indian Play Store to `data/zepto_reviews_raw.csv`. Usernames and profile images are not stored.
+Review text is not stored in this repository; run the collector to fetch current reviews. New reviews will give slightly different numbers.
 
-## Tools used
+## Next steps
 
-Python (pandas, google-play-scraper) · SQL · Markdown
+- Figma wireframes of the recovery flow
+- Power BI dashboard of the findings
 
 ## About me
 
