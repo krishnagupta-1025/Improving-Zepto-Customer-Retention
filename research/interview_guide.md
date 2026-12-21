@@ -1,7 +1,7 @@
 # User Interview Guide
 
-**Goal:** Understand how weekly Zepto users experience missing or damaged items, and what a good resolution looks like to them.
-**Who:** Zepto users, many of them survey respondents.
+**Goal:** Understand how Zepto users experience missing or damaged items, and what a good resolution looks like to them.
+**Who:** Zepto users, both regular and occasional.
 **Length:** 8–10 minutes each. Same questions every time.
 
 ## Questions
